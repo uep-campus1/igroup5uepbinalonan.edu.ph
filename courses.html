@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UEP Binalonan | Courses - Business Administration</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#F8FAFE; color:#1A2C3E; }
+:root { --navy-dark:#0A1C2F; --navy-primary:#0B2B4A; --gold-accent:#D4AF37; --navy-accent:#1C3E62; }
+header { background:white; box-shadow:0 4px 20px rgba(0,0,0,0.05); border-bottom:1px solid #E2E8F0; position:sticky; top:0; z-index:1000; padding:1rem 5%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.logo-area { display:flex; align-items:center; gap:12px; cursor:pointer; }
+.logo-circle { background:var(--navy-primary); width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:1.6rem; }
+.brand-name { font-weight:700; line-height:1.2; font-size:1rem; color:var(--navy-dark); }
+nav ul { list-style:none; display:flex; gap:2rem; flex-wrap:wrap; }
+nav ul li a { text-decoration:none; font-weight:600; color:var(--navy-primary); font-size:0.95rem; transition:0.2s; }
+nav ul li a:hover, nav ul li a.active { color:var(--gold-accent); text-decoration:underline; }
+.header-buttons { display:flex; gap:12px; }
+.btn { padding:8px 24px; border-radius:40px; font-weight:600; cursor:pointer; border:none; display:inline-flex; align-items:center; gap:8px; transition:0.2s; }
+.btn-portal { background:transparent; border:1.5px solid var(--navy-primary); color:var(--navy-primary); }
+.btn-portal:hover { background:var(--navy-primary); color:white; transform:translateY(-2px); }
+.btn-enroll { background:var(--navy-primary); color:white; }
+.btn-enroll:hover { background:var(--navy-accent); transform:translateY(-2px); }
+.section-container { max-width:1280px; margin:2rem auto; padding:2rem; background:white; border-radius:48px; border:1px solid #E9EDF2; }
+h2 { font-size:2rem; font-weight:700; color:var(--navy-dark); margin-bottom:1.5rem; border-left:5px solid var(--gold-accent); padding-left:1rem; }
+.programs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:2rem; }
+.program-card { background:white; border-radius:28px; overflow:hidden; cursor:pointer; transition:0.3s ease; box-shadow:0 8px 20px rgba(0,0,0,0.05); border:1px solid #E2E8F0; }
+.program-card:hover { transform:translateY(-8px); box-shadow:0 20px 30px rgba(0,0,0,0.1); border-color:var(--gold-accent); }
+.card-img { width:100%; height:180px; object-fit:cover; display:block; background-color:#0B2B4A; }
+.card-content { padding:1.5rem; text-align:center; }
+.card-content h3 { font-size:1.5rem; font-weight:700; color:var(--navy-dark); margin-bottom:0.5rem; }
+.card-content p { color:#4a627a; font-size:0.9rem; margin-bottom:0.5rem; }
+.card-content i { font-size:1.8rem; color:var(--navy-primary); margin-bottom:0.5rem; display:inline-block; }
+footer { text-align:center; background:var(--navy-dark); color:#e9f0f5; padding:1.5rem; margin-top:2rem; border-top:4px solid var(--gold-accent); }
+
+/* Modal styles */
+.modal { display:none; position:fixed; top:0;left:0; width:100%;height:100%; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; z-index:2000; }
+.modal-content { background:white; max-width:550px; width:90%; border-radius:32px; overflow:hidden; animation:fadeUp 0.3s; position:relative; }
+.modal-img { width:100%; height:220px; object-fit:cover; display:block; background-color:#0B2B4A; }
+.modal-text { padding:1.8rem; }
+.modal-text h3 { font-size:1.8rem; color:var(--navy-dark); margin-bottom:0.5rem; }
+.modal-text p { margin:0.8rem 0; line-height:1.5; color:#2c4b6e; }
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 10;
+}
+.close-modal:hover {
+    background: var(--gold-accent);
+    color: var(--navy-dark);
+    transform: scale(1.05);
+}
+.modal-btn-small { background:var(--navy-primary); color:white; border:none; padding:10px 20px; border-radius:40px; font-weight:600; cursor:pointer; margin-top:1rem; display:inline-flex; align-items:center; gap:8px; transition:0.2s; }
+.modal-btn-small:hover { background:var(--gold-accent); color:var(--navy-dark); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.scroll-top { position:fixed; bottom:20px; right:20px; background:var(--navy-primary); color:white; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:999; box-shadow:0 4px 12px rgba(0,0,0,0.2); transition:0.2s; }
+.scroll-top:hover { background:var(--gold-accent); transform:translateY(-3px); }
+.form-group label { display:block; font-weight:600; margin-bottom:0.3rem; color:var(--navy-primary); }
+.modal-btn { transition:0.2s; }
+.modal-btn:hover { background:var(--gold-accent) !important; color:#0A1C2F; }
+@media (max-width:800px) { header { flex-direction:column; gap:1rem; } nav ul { justify-content:center; } .programs-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area" onclick="window.location.href='index.html'">
+        <div class="logo-circle">UEP</div>
+        <div class="brand-name">University of Eastern<br>Pangasinan</div>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html" class="active">Courses</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+    <div class="header-buttons">
+        <button class="btn btn-portal" id="portalBtn"><i class="fas fa-user-graduate"></i> Portal</button>
+        <button class="btn btn-enroll" id="enrollBtn"><i class="fas fa-pen-alt"></i> New Enroll</button>
+    </div>
+</header>
+
+<main>
+    <div class="section-container">
+        <h2><i class="fas fa-book-open"></i> Our Programs</h2>
+        <div class="programs-grid">
+            <!-- Education -->
+            <div class="program-card" data-name="Education" data-desc="Bachelor of Secondary Education (BSEd) and Bachelor of Elementary Education (BEEd). Prepare for a fulfilling teaching career with modern pedagogy, practice teaching, and research-based instruction." data-img="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=400&fit=crop">
+                <img class="card-img" src="business education.jpg" alt="Education classroom">
+                <div class="card-content"><i class="fas fa-graduation-cap"></i><h3>Education</h3><p>BSEd, BEEd</p></div>
+            </div>
+            <!-- Hospitality Management -->
+            <div class="program-card" data-name="Hospitality Management" data-desc="BS Hospitality Management (BSHM) and Tourism Management. Learn hotel, restaurant, and tourism operations with industry internships and global standards." data-img="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop">
+                <img class="card-img" src="HM.jpg"Hotel reception">
+                <div class="card-content"><i class="fas fa-hotel"></i><h3>Hospitality Management</h3><p>BSHM, Tourism</p></div>
+            </div>
+            <!-- Accountancy -->
+            <div class="program-card" data-name="Accountancy" data-desc="BS Accountancy (BSA) and Management Accounting. Build expertise in financial reporting, taxation, auditing, and strategic management." data-img="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop">
+                <img class="card-img" src="coa.jpg" alt="Accounting calculator">
+                <div class="card-content"><i class="fas fa-chart-line"></i><h3>Accountancy</h3><p>BSA, Management Acctg</p></div>
+            </div>
+            <!-- Information Technology -->
+            <div class="program-card" data-name="Information Technology" data-desc="BS Information Technology (BSIT) and Computer Science. Specialize in software development, networking, cybersecurity, and data science." data-img="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&h=400&fit=crop">
+                <img class="card-img" src="IT.jpg" alt="Computer lab">
+                <div class="card-content"><i class="fas fa-laptop-code"></i><h3>Information Technology</h3><p>BSIT, CS</p></div>
+            </div>
+            <!-- Criminology -->
+            <div class="program-card" data-name="Criminology" data-desc="BS Criminology (BSCrim) and Criminal Justice Education. Forensic science, law enforcement, correctional administration, and criminal investigation." data-img="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=400&fit=crop">
+                <img class="card-img" src="criminal.jpg">
+                <div class="card-content"><i class="fas fa-gavel"></i><h3>Criminology</h3><p>BSCrim</p></div>
+            </div>
+            <!-- Business Administration – exact copy of your BSBA.webp image (navy + gold text) -->
+            <div class="program-card" data-name="Business Administration" data-desc="BS Business Administration (BSBA) majors in Marketing, Financial Management, or Human Resource Management. Develop leadership, entrepreneurial, and strategic decision-making skills. Accredited program with industry linkages." data-img="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230B2B4A'/%3E%3Cstop offset='100%25' stop-color='%231A3A60'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23a)'/%3E%3Ctext x='400' y='190' font-family='Poppins, Arial, sans-serif' font-size='62' font-weight='800' fill='%23D4AF37' text-anchor='middle' letter-spacing='4'%3EBUSINESS%3C/text%3E%3Ctext x='400' y='270' font-family='Poppins, Arial, sans-serif' font-size='62' font-weight='800' fill='%23D4AF37' text-anchor='middle' letter-spacing='4'%3EADMINISTRATION%3C/text%3E%3Ctext x='400' y='350' font-family='Poppins, Arial, sans-serif' font-size='26' font-weight='500' fill='%23FFFFFF' text-anchor='middle' opacity='0.9'%3EBSBA Program %7C Excellence in Leadership%3C/text%3E%3C/svg%3E">
+                <img class="card-img" src="businessadd.jpeg">
+                <div class="card-content"><i class="fas fa-briefcase"></i><h3>Business Administration</h3><p>BSBA</p></div>
+            </div>
+            <!-- Midwifery -->
+            <div class="program-card" data-name="Midwifery" data-desc="BS Midwifery. Comprehensive training in maternal and child health, community healthcare, and clinical practice with modern facilities." data-img="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop">
+                <img class="card-img" src="midwifeRY.jpg" alt="Midwife and baby">
+                <div class="card-content"><i class="fas fa-heartbeat"></i><h3>Midwifery</h3><p>BS Midwifery</p></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 University of Eastern Pangasinan Binalonan Campus — Excellence in Education</p>
+</footer>
+
+<!-- Modal for program details -->
+<div id="programModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeProgramModal">&times;</span>
+        <img id="modalImg" class="modal-img" src="" alt="Program image">
+        <div class="modal-text">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDesc"></p>
+            <button id="enrollFromModal" class="modal-btn-small"><i class="fas fa-pen-alt"></i> Enroll Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Global modal for portal/enrollment -->
+<div id="globalModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeGlobalModal">&times;</span>
+        <div id="modalInner"></div>
+    </div>
+</div>
+
+<div class="scroll-top" id="scrollTopBtn"><i class="fas fa-chevron-up"></i></div>
+
+<script>
+// Program modal handler
+const programModal = document.getElementById('programModal');
+const closeProgram = document.getElementById('closeProgramModal');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const enrollFromModalBtn = document.getElementById('enrollFromModal');
+
+function closeProgramModalFunc() { programModal.style.display = 'none'; }
+closeProgram.addEventListener('click', closeProgramModalFunc);
+window.addEventListener('click', (e) => { if (e.target === programModal) closeProgramModalFunc(); });
+
+document.querySelectorAll('.program-card').forEach(card => {
+    card.addEventListener('click', () => {
+        modalTitle.innerText = card.getAttribute('data-name');
+        modalDesc.innerText = card.getAttribute('data-desc');
+        modalImg.src = card.getAttribute('data-img');
+        programModal.style.display = 'flex';
+    });
+});
+
+enrollFromModalBtn.addEventListener('click', () => {
+    closeProgramModalFunc();
+    showEnrollment();
+});
+
+// Portal & Enrollment modals
+const globalModal = document.getElementById('globalModal');
+const modalInner = document.getElementById('modalInner');
+const closeGlobal = document.getElementById('closeGlobalModal');
+function closeGlobalModalFunc() { globalModal.style.display = 'none'; }
+closeGlobal.addEventListener('click', closeGlobalModalFunc);
+window.addEventListener('click', (e) => { if (e.target === globalModal) closeGlobalModalFunc(); });
+
+function showPortal() {
+    modalInner.innerHTML = `<div style="text-align:center;"><i class="fas fa-user-lock" style="font-size:2.5rem; color:#0B2B4A;"></i><h3>Student Portal Login</h3><p>Access your grades, enrollment, and records.</p></div>
+    <form id="portalForm"><div class="form-group" style="margin-bottom:1rem"><label>Student ID / Email</label><input type="text" id="portalUser" placeholder="e.g., 2024-12345" required style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"></div>
+    <div class="form-group" style="margin-bottom:1rem"><label>Password</label><input type="password" id="portalPass" placeholder="••••••" required style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"></div>
+    <div id="portalError" class="error-msg" style="color:#d9534f; font-size:0.8rem;"></div><button type="submit" class="modal-btn" style="background:#0B2B4A; color:white; padding:12px; border-radius:40px; width:100%; border:none; font-weight:600; cursor:pointer;">Sign In</button></form>
+    <p style="font-size:0.7rem; text-align:center; margin-top:12px;">Demo: any non‑empty credentials work</p>`;
+    globalModal.style.display = 'flex';
+    const form = document.getElementById('portalForm');
+    const newForm = form.cloneNode(true);
+    form.parentNode.replaceChild(newForm, form);
+    newForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('portalUser').value.trim();
+        const pass = document.getElementById('portalPass').value.trim();
+        const errDiv = document.getElementById('portalError');
+        if (!user || !pass) { errDiv.innerText = '❌ Please enter both ID/Email and Password.'; return; }
+        closeGlobalModalFunc();
+    });
+}
+
+function showEnrollment() {
+    modalInner.innerHTML = `<div style="text-align:center;"><i class="fas fa-file-signature" style="font-size:2.5rem; color:#0B2B4A;"></i><h3>New Student Enrollment</h3><p>Begin your journey at UEP Binalonan Campus.</p></div>
+    <form id="enrollForm"><div class="form-group" style="margin-bottom:1rem"><label>Full Name *</label><input type="text" id="fullName" placeholder="Juan Dela Cruz" required style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"></div>
+    <div class="form-group" style="margin-bottom:1rem"><label>Email Address *</label><input type="email" id="emailAddr" placeholder="student@uep.edu.ph" required style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"></div>
+    <div class="form-group" style="margin-bottom:1rem"><label>Phone Number</label><input type="tel" id="phoneNum" placeholder="0912 345 6789" style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"></div>
+    <div class="form-group" style="margin-bottom:1rem"><label>Desired Program *</label><select id="programSelect" required style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"><option value="">-- Select Program --</option><option>Bachelor of Secondary Education</option><option>BS Information Technology</option><option>BS Criminology</option><option>BS Hospitality Management</option><option>BS Accountancy</option><option>BS Business Administration</option><option>BS Midwifery</option></select></div>
+    <div class="form-group" style="margin-bottom:1rem"><label>Previous School</label><input type="text" id="prevSchool" placeholder="High School / College" style="width:100%; padding:10px; border-radius:28px; border:1px solid #ccc;"></div>
+    <div id="enrollError" class="error-msg" style="color:#d9534f; font-size:0.8rem;"></div><button type="submit" class="modal-btn" style="background:#0B2B4A; color:white; padding:12px; border-radius:40px; width:100%; border:none; font-weight:600; cursor:pointer;">Submit Enrollment</button></form>
+    <p style="font-size:0.7rem; text-align:center; margin-top:10px;">* Required fields. Our team will contact you.</p>`;
+    globalModal.style.display = 'flex';
+    const form = document.getElementById('enrollForm');
+    const newForm = form.cloneNode(true);
+    form.parentNode.replaceChild(newForm, form);
+    newForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('emailAddr').value.trim();
+        const program = document.getElementById('programSelect').value;
+        const errDiv = document.getElementById('enrollError');
+        if (!name || !email || !program) { errDiv.innerText = '⚠️ Please fill in all required fields (Name, Email, Program).'; return; }
+        if (!email.includes('@')) { errDiv.innerText = '⚠️ Enter a valid email address.'; return; }
+        closeGlobalModalFunc();
+    });
+}
+
+document.getElementById('portalBtn').addEventListener('click', showPortal);
+document.getElementById('enrollBtn').addEventListener('click', showEnrollment);
+document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>

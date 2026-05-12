@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEP Binalonan | Contact Us</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 200vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Poppins', sans-serif;
+            background: #F8FAFE;
+            color: #1A2C3E;
+        }
+
+        main{
+            flex: 1;
+        }
+
+        :root {
+            --navy-dark: #0A1C2F;
+            --navy-primary: #0B2B4A;
+            --gold-accent: #D4AF37;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-circle {
+            background: var(--navy-primary);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            line-height: 1.2;
+            font-size: 1rem;
+            color: var(--navy-dark);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--navy-primary);
+            transition: 0.3s;
+        }
+
+        nav ul li a.active,
+        nav ul li a:hover {
+            color: var(--gold-accent);
+            text-decoration: underline;
+        }
+
+        /* BUTTONS */
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-portal {
+            background: transparent;
+            border: 1.5px solid var(--navy-primary);
+            color: var(--navy-primary);
+        }
+
+        .btn-portal:hover {
+            background: var(--navy-primary);
+            color: white;
+        }
+
+        .btn-enroll {
+            background: var(--navy-primary);
+            color: white;
+        }
+
+        .btn-enroll:hover {
+            background: #163d63;
+        }
+
+        /* CONTACT SECTION */
+
+        .section-container {
+            height: 550px;
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #FEFCF5;
+            border-radius: 40px;
+            border: 1px solid #E9E2CC;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--gold-accent);
+            padding-left: 1rem;
+        }
+
+        .contact-details p {
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .contact-details i {
+            color: var(--gold-accent);
+            font-size: 1.1rem;
+        }
+
+        .fb-link {
+            color: var(--navy-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .fb-link:hover {
+            color: var(--gold-accent);
+        }
+
+        /* CAMPUS GALLERY */
+
+        .campus-gallery {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            padding: 20px;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.4s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: var(--navy-dark);
+            color: #e9f0f5;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 4px solid var(--gold-accent);
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 460px;
+            width: 90%;
+            border-radius: 30px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        /* SCROLL TOP */
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--navy-primary);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .scroll-top:hover {
+            background: var(--gold-accent);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width:800px) {
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            .campus-gallery {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo-area" onclick="window.location.href='index.html'">
+
+            <div class="logo-circle">UEP</div>
+
+            <div class="brand-name">
+                University of Eastern<br>
+                Pangasinan
+            </div>
+
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html" class="active">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-buttons">
+            <button class="btn btn-portal" id="portalBtn">Portal</button>
+            <button class="btn btn-enroll" id="enrollBtn">Enroll</button>
+        </div>
+
+    </header>
+
+    <!-- MAIN -->
+
+    <main>
+
+        <div class="section-container">
+
+            <h2>
+                <i class="fas fa-address-card"></i>
+                Contact Us
+            </h2>
+
+            <div class="contact-details">
+
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    Email: admissions@uep.edu.ph
+                </p>
+
+                <p>
+                    <i class="fas fa-phone-alt"></i>
+                    Phone: (075) 123 4567
+                </p>
+
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Address: Binalonan, Pangasinan, Philippines 2436
+                </p>
+
+                <p>
+                    <i class="fab fa-facebook"></i>
+                    Facebook:
+                    <a href="https://www.facebook.com/share/1FKxfoQZGt/" target="_blank" class="fb-link">
+                        Visit UEP Official Page
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fas fa-clock"></i>
+                    Office Hours: Mon-Fri 8:00 AM – 5:00 PM
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 University of Eastern Pangasinan Binalonan Campus
+        </p>
+
+    </footer>
+
+    <!-- MODAL -->
+
+    <div id="globalModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal">&times;</span>
+
+            <div id="modalInner"></div>
+
+        </div>
+
+    </div>
+
+    <!-- SCROLL TOP -->
+
+    <div class="scroll-top" id="scrollTopBtn">
+
+        <i class="fas fa-chevron-up"></i>
+
+    </div>
+
+    <script>
+
+        /* MODAL */
+
+        const modal = document.getElementById('globalModal');
+        const modalInner = document.getElementById('modalInner');
+        const closeSpan = document.querySelector('.close-modal');
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        closeSpan.addEventListener('click', closeModal);
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        /* PORTAL */
+
+        function showPortal() {
+
+            modalInner.innerHTML = `
+        <h2 style="margin-bottom:1rem;">Portal Login</h2>
+
+        <form id="pf">
+
+            <input type="text"
+                   placeholder="Student ID"
+                   style="width:100%;padding:12px;margin-bottom:12px;">
+
+            <input type="password"
+                   placeholder="Password"
+                   style="width:100%;padding:12px;margin-bottom:12px;">
+
+            <button type="submit"
+                    class="btn btn-enroll"
+                    style="width:100%;">
+                    Login
+            </button>
+
+        </form>
+    `;
+
+            modal.style.display = 'flex';
+
+            document.getElementById('pf')
+                .addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    closeModal();
+                });
+
+        }
+
+        /* ENROLLMENT */
+
+        function showEnrollment() {
+
+            modalInner.innerHTML = `
+        <h2 style="margin-bottom:1rem;">Enrollment Form</h2>
+
+        <form id="ef">
+
+            <input type="text"
+                   placeholder="Full Name"
+                   style="width:100%;padding:12px;margin-bottom:12px;">
+
+            <input type="email"
+                   placeholder="Email Address"
+                   style="width:100%;padding:12px;margin-bottom:12px;">
+
+            <button type="submit"
+                    class="btn btn-enroll"
+                    style="width:100%;">
+                    Submit
+            </button>
+
+        </form>
+    `;
+
+            modal.style.display = 'flex';
+
+            document.getElementById('ef')
+                .addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    closeModal();
+                });
+
+        }
+
+        document.getElementById('portalBtn')
+            .addEventListener('click', showPortal);
+
+        document.getElementById('enrollBtn')
+            .addEventListener('click', showEnrollment);
+
+        /* SCROLL TOP */
+
+        document.getElementById('scrollTopBtn')
+            .addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,266 @@
+:root {
+            --uep-blue: #004aad;
+            --uep-light-blue: #f0f7ff;
+            --uep-dark: #1a1a1a;
+            --uep-text-gray: #555;
+            --card-border: #d0e0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--uep-dark);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-circle {
+            background: var(--uep-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--uep-blue);
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--uep-text-gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-portal {
+            background: var(--uep-blue);
+            color: white;
+        }
+
+        .btn-enroll {
+            background: var(--uep-blue);
+            color: white;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: var(--uep-blue);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .explore-btn {
+            background: white;
+            color: var(--uep-blue);
+            padding: 12px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- About Section --- */
+        .section-container {
+            padding: 80px 10%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-icon-box {
+            background: #cfe2f3;
+            height: 350px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            color: var(--uep-blue);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            color: var(--uep-text-gray);
+            margin-bottom: 15px;
+        }
+
+        /* --- Programs Section --- */
+        .programs-header {
+            text-align: center;
+            font-size: 36px;
+            color: var(--uep-blue);
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--uep-light-blue);
+            border: 1px solid var(--card-border);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-card svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--uep-blue);
+            margin-bottom: 20px;
+        }
+
+        .program-card h3 {
+            color: var(--uep-blue);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .program-card p {
+            color: var(--uep-text-gray);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* --- News Section --- */
+        .news-section {
+            background: #fdfdfd;
+            padding-bottom: 100px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .news-banner {
+            background: var(--uep-blue);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .news-body {
+            padding: 30px;
+        }
+
+        .date {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .news-body h4 {
+            color: var(--uep-blue);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .news-body p {
+            color: var(--uep-text-gray);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .news-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .programs-grid { grid-template-columns: 1fr; }
+        }
